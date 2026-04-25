@@ -1,9 +1,16 @@
+def __getattr__(name):
+    if name == "Embedder":
+        from .embedder import Embedder
+        return Embedder
+    if name == "VectorDB":
+        from .db import VectorDB
+        return VectorDB
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
 from .config import Config
 from .chunker import TranscriptChunker, Chunk
 from .query import TranscriptQuery
 from .scraper import Scraper
-from .embedder import Embedder
-from .db import VectorDB
 
 __all__ = [
     "Config",

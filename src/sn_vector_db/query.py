@@ -1,12 +1,12 @@
 from typing import List
-from .embedder import Embedder
-from .db import VectorDB
 
 
 class TranscriptQuery:
     """Query interface for searching transcripts."""
 
     def __init__(self):
+        from .embedder import Embedder
+        from .db import VectorDB
         self.embedder = Embedder()
         self.db = VectorDB()
 
