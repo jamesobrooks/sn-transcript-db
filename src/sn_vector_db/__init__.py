@@ -1,10 +1,6 @@
 from .config import Config
+from .chunker import TranscriptChunker, Chunk
+from .query import TranscriptQuery
+from .scraper import Scraper
 
-try:
-    from .query import TranscriptQuery
-except ImportError:
-    TranscriptQuery = None
-
-from .chunker import TranscriptChunker
-
-__all__ = ["Config", "TranscriptChunker"]
+__all__ = ["Config", "TranscriptChunker", "Chunk", "TranscriptQuery", "Scraper"]
