@@ -47,6 +47,7 @@ class TranscriptChunker:
 
         chunks = []
         current_chunk = ""
+        current_position = 0
 
         for sentence in sentences:
             sentence = sentence.strip()
@@ -55,29 +56,37 @@ class TranscriptChunker:
 
             if current_chunk and len(current_chunk) + len(sentence) > self.max_size:
                 if len(current_chunk) >= self.min_size:
+                    chunk_start = current_position
+                    chunk_end = current_position + len(current_chunk.strip())
                     chunks.append(Chunk(
                         text=current_chunk.strip(),
                         episode=episode,
-                        start_index=0,
-                        end_index=len(current_chunk),
+                        start_index=chunk_start,
+                        end_index=chunk_end,
                         min_size=self.min_size,
                         max_size=self.max_size,
                     ))
+                    current_position = chunk_end - self.overlap
 
                 if self.overlap > 0 and current_chunk:
                     overlap_start = max(0, len(current_chunk) - self.overlap)
-                    current_chunk = current_chunk[overlap_start:] + " " + sentence
+                    current_chunk = current_chunk[overlap_start:]
                 else:
-                    current_chunk = sentence
-            else:
+                    current_chunk = ""
+
+            if current_chunk:
                 current_chunk = (current_chunk + " " + sentence).strip()
+            else:
+                current_chunk = sentence
 
         if current_chunk and len(current_chunk) >= self.min_size:
+            chunk_start = current_position
+            chunk_end = current_position + len(current_chunk.strip())
             chunks.append(Chunk(
                 text=current_chunk.strip(),
                 episode=episode,
-                start_index=0,
-                end_index=len(current_chunk),
+                start_index=chunk_start,
+                end_index=chunk_end,
                 min_size=self.min_size,
                 max_size=self.max_size,
             ))
