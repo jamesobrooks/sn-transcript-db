@@ -43,5 +43,11 @@ def test_overlap_between_chunks():
     text = "One two three four five six seven eight nine ten."
     chunks = chunker.chunk(text)
     if len(chunks) > 1:
-        # Adjacent chunks should share some text
         assert any(c1.text[-50:] in c2.text for c1, c2 in zip(chunks[:-1], chunks[1:]))
+
+
+def test_single_long_sentence():
+    chunker = TranscriptChunker()
+    text = "This is a test. " * 20
+    chunks = chunker.chunk(text)
+    assert len(chunks) >= 1
