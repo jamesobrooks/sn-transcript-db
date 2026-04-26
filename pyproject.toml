@@ -30,7 +30,7 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "C4"]
-ignore = ["E501", "E402", "B905"]
+ignore = ["E501", "E402", "B905", "W292"]
 
 [dependency-groups]
 dev = [
