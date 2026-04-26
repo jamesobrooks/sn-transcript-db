@@ -21,6 +21,9 @@ build/
 *.swp
 *.swo
 
+# Developer/machine specific (do not commit)
+AGENTS.md
+
 # OpenCode workspace
 .opencode/
 
