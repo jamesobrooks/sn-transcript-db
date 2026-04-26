@@ -1,6 +1,5 @@
 import re
 from dataclasses import dataclass
-from typing import List
 
 from .config import Config
 
@@ -8,6 +7,7 @@ from .config import Config
 @dataclass
 class Chunk:
     """A chunk of text from a transcript."""
+
     text: str
     episode: int
     start_index: int
@@ -29,12 +29,12 @@ class TranscriptChunker:
         self.max_size = max_size
         self.overlap = overlap
 
-    def chunk(self, text: str, episode: int = 0) -> List[Chunk]:
+    def chunk(self, text: str, episode: int = 0) -> list[Chunk]:
         """Split text into chunks within size bounds, avoiding sentence breaks."""
         if not text or not text.strip():
             return []
 
-        sentence_pattern = r'([.!?]+)'
+        sentence_pattern = r"([.!?]+)"
         parts = re.split(sentence_pattern, text)
 
         sentences = []
@@ -58,14 +58,16 @@ class TranscriptChunker:
                 if len(current_chunk) >= self.min_size:
                     chunk_start = current_position
                     chunk_end = current_position + len(current_chunk.strip())
-                    chunks.append(Chunk(
-                        text=current_chunk.strip(),
-                        episode=episode,
-                        start_index=chunk_start,
-                        end_index=chunk_end,
-                        min_size=self.min_size,
-                        max_size=self.max_size,
-                    ))
+                    chunks.append(
+                        Chunk(
+                            text=current_chunk.strip(),
+                            episode=episode,
+                            start_index=chunk_start,
+                            end_index=chunk_end,
+                            min_size=self.min_size,
+                            max_size=self.max_size,
+                        )
+                    )
                     current_position = chunk_end - self.overlap
 
                 if self.overlap > 0 and current_chunk:
@@ -82,13 +84,15 @@ class TranscriptChunker:
         if current_chunk and len(current_chunk) >= self.min_size:
             chunk_start = current_position
             chunk_end = current_position + len(current_chunk.strip())
-            chunks.append(Chunk(
-                text=current_chunk.strip(),
-                episode=episode,
-                start_index=chunk_start,
-                end_index=chunk_end,
-                min_size=self.min_size,
-                max_size=self.max_size,
-            ))
+            chunks.append(
+                Chunk(
+                    text=current_chunk.strip(),
+                    episode=episode,
+                    start_index=chunk_start,
+                    end_index=chunk_end,
+                    min_size=self.min_size,
+                    max_size=self.max_size,
+                )
+            )
 
         return chunks

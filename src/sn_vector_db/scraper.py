@@ -1,10 +1,10 @@
-import time
 import logging
-from pathlib import Path
-from typing import Optional, Iterator, Tuple
-import requests
-from .config import Config
+import time
+from collections.abc import Iterator
 
+import requests
+
+from .config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -15,9 +15,9 @@ class Scraper:
     def __init__(self, rate_limit: float = 1.0):
         self.rate_limit = rate_limit
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Security-Now-Vector-DB/1.0 (research purposes)"
-        })
+        self.session.headers.update(
+            {"User-Agent": "Security-Now-Vector-DB/1.0 (research purposes)"}
+        )
 
     def get_transcript_url(self, episode: int) -> str:
         """Generate the URL for a given episode number."""
@@ -25,7 +25,7 @@ class Scraper:
             return f"https://www.grc.com/sn/sn-{episode:03d}.txt"
         return f"https://www.grc.com/sn/sn-{episode}.txt"
 
-    def fetch_transcript(self, episode: int) -> Optional[str]:
+    def fetch_transcript(self, episode: int) -> str | None:
         """Fetch a single transcript by episode number."""
         url = self.get_transcript_url(episode)
         try:
@@ -36,10 +36,12 @@ class Scraper:
             logger.warning(f"Failed to fetch episode {episode}: {e}")
             return None
 
-    def fetch_all(self, start_episode: int = 1, end_episode: int = 1075) -> Iterator[Tuple[int, str]]:
+    def fetch_all(
+        self, start_episode: int = 1, end_episode: int = 1075
+    ) -> Iterator[tuple[int, str]]:
         """Fetch transcripts for a range of episodes."""
         Config.ensure_dirs()
-        
+
         for episode in range(start_episode, end_episode + 1):
             transcript_file = Config.TRANSCRIPTS_DIR / f"sn-{episode:04d}.txt"
             if transcript_file.exists():
@@ -62,10 +64,13 @@ class Scraper:
     def get_latest_episode(self) -> int:
         """Check the main page to find the latest episode number."""
         try:
-            response = self.session.get(Config.GRC_BASE_URL + "/securitynow.htm", timeout=30)
+            response = self.session.get(
+                Config.GRC_BASE_URL + "/securitynow.htm", timeout=30
+            )
             response.raise_for_status()
             import re
-            match = re.search(r'Episode\s*#(\d+)', response.text)
+
+            match = re.search(r"Episode\s*#(\d+)", response.text)
             if match:
                 return int(match.group(1))
         except requests.RequestException as e:

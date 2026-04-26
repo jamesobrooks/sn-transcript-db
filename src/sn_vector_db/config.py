@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 class Config:
     """Configuration for the Security Now vector database."""
 

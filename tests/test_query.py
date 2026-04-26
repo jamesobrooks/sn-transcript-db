@@ -1,4 +1,3 @@
-import pytest
 from sn_vector_db.query import TranscriptQuery
 
 

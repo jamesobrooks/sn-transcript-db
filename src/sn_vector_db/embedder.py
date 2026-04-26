@@ -1,8 +1,8 @@
 import logging
-from typing import List
-from sentence_transformers import SentenceTransformer
-from .config import Config
 
+from sentence_transformers import SentenceTransformer
+
+from .config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -15,11 +15,11 @@ class Embedder:
         self.model = SentenceTransformer(model_name)
         self.dimension = Config.EMBEDDING_DIMENSION
 
-    def embed(self, texts: List[str]) -> List[List[float]]:
+    def embed(self, texts: list[str]) -> list[list[float]]:
         """Generate embeddings for a list of texts."""
         embeddings = self.model.encode(texts, show_progress_bar=True)
         return embeddings.tolist()
 
-    def embed_single(self, text: str) -> List[float]:
+    def embed_single(self, text: str) -> list[float]:
         """Generate embedding for a single text."""
         return self.model.encode([text])[0].tolist()

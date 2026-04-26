@@ -1,5 +1,4 @@
-import pytest
-from sn_vector_db.chunker import TranscriptChunker, Chunk
+from sn_vector_db.chunker import TranscriptChunker
 
 
 def test_chunker_initializes():

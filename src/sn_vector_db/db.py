@@ -1,11 +1,11 @@
 import logging
 from pathlib import Path
-from typing import List, Optional
-from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct
-from .config import Config
-from .chunker import Chunk
 
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, PointStruct, VectorParams
+
+from .chunker import Chunk
+from .config import Config
 
 logger = logging.getLogger(__name__)
 
@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 class VectorDB:
     """Interface to Qdrant vector database."""
 
-    def __init__(self, path: Optional[Path] = None):
+    def __init__(self, path: Path | None = None):
         self.path = path or Config.QDRANT_DIR
         self.client = QdrantClient(path=str(self.path))
         self._ensure_collection()
@@ -31,7 +31,7 @@ class VectorDB:
             )
             logger.info(f"Created collection: {Config.COLLECTION_NAME}")
 
-    def add_chunks(self, chunks: List[Chunk], embeddings: List[List[float]]):
+    def add_chunks(self, chunks: list[Chunk], embeddings: list[list[float]]):
         """Add chunks and their embeddings to the database."""
         points = [
             PointStruct(
@@ -52,7 +52,7 @@ class VectorDB:
         )
         logger.info(f"Added {len(points)} chunks to database")
 
-    def search(self, query_vector: List[float], limit: int = 5) -> List[dict]:
+    def search(self, query_vector: list[float], limit: int = 5) -> list[dict]:
         """Search for similar chunks."""
         results = self.client.search(
             collection_name=Config.COLLECTION_NAME,
