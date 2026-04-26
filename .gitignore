@@ -21,8 +21,8 @@ build/
 *.swp
 *.swo
 
-# Project specific
-AGENTS.md
-
 # OpenCode workspace
 .opencode/
+
+# Local environment
+.venv/
