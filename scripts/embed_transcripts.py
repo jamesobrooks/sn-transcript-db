@@ -27,13 +27,21 @@ def main():
         print("Clearing existing database...")
         db.clear()
 
+    # Get existing episode IDs to skip
+    existing_episodes = set(db.get_episodes())
+
     # Process all transcript files
     transcript_files = sorted(Config.TRANSCRIPTS_DIR.glob("sn-*.txt"))
     print(f"Found {len(transcript_files)} transcript files")
 
     total_chunks = 0
+    current_id = 0
     for tf in transcript_files:
         episode = int(tf.stem.split("-")[1])
+        
+        if episode in existing_episodes:
+            # print(f"Episode {episode}: already embedded, skipping")
+            continue
         
         with open(tf) as f:
             text = f.read()
@@ -44,9 +52,10 @@ def main():
 
         texts = [c.text for c in chunks]
         embeddings = embedder.embed(texts)
-        db.add_chunks(chunks, embeddings)
+        db.add_chunks(chunks, embeddings, start_id=current_id)
         
         total_chunks += len(chunks)
+        current_id += len(chunks)
         print(f"Episode {episode}: {len(chunks)} chunks")
 
     print(f"Done! Embedded {total_chunks} total chunks")

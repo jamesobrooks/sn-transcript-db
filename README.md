@@ -4,7 +4,7 @@ A local vector database of Security Now podcast transcripts for semantic search 
 
 ## Overview
 
-This project scrapes transcripts from GRC's Security Now podcast and embeds them into a local Qdrant vector database for semantic search. Coding agents can query the database to find relevant information from the podcast episodes.
+This project scrapes transcripts from GRC's Security Now podcast and embeds them into a local FAISS vector database for semantic search. Coding agents can query the database to find relevant information from the podcast episodes.
 
 ## Installation
 
@@ -33,8 +33,18 @@ python scripts/scrape_transcripts.py --start 1 --end 10
 ### Embed Transcripts
 
 ```bash
-# Embed all scraped transcripts
+# Embed all scraped transcripts (first time)
 python scripts/embed_transcripts.py --rebuild
+
+# Subsequent runs skip already-embedded episodes automatically
+python scripts/embed_transcripts.py
+```
+
+### Export to FAISS (for faster search)
+
+```bash
+# Export Qdrant embeddings to FAISS format (one-time)
+python scripts/export_to_faiss.py --rebuild
 ```
 
 ### Query
