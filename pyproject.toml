@@ -5,7 +5,6 @@ description = "Security Now transcript vector database for semantic search"
 requires-python = ">=3.10"
 dependencies = [
     "requests>=2.31.0",
-    "qdrant-client>=1.7.0",
     "sentence-transformers>=2.2.0",
 ]
 

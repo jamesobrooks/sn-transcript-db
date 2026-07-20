@@ -1,8 +1,8 @@
 import logging
 from pathlib import Path
 
-import numpy as np
 import faiss
+import numpy as np
 
 from .chunker import Chunk
 from .config import Config
