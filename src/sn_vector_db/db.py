@@ -28,7 +28,7 @@ class VectorDB:
             self.metadata = np.load(str(self.metadata_path), allow_pickle=True)
             logger.info(f"Loaded FAISS index with {self.index.ntotal} vectors")
         else:
-            logger.warning("FAISS index not found. Run export_to_faiss.py first.")
+            logger.warning("FAISS index not found. Run embed_transcripts.py first.")
 
     def add_chunks(self, chunks: list[Chunk], embeddings: list[list[float]], start_id: int = 0):
         """Add chunks and their embeddings to the database."""

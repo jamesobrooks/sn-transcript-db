@@ -40,13 +40,6 @@ python scripts/embed_transcripts.py --rebuild
 python scripts/embed_transcripts.py
 ```
 
-### Export to FAISS (for faster search)
-
-```bash
-# Export Qdrant embeddings to FAISS format (one-time)
-python scripts/export_to_faiss.py --rebuild
-```
-
 ### Query
 
 ```python
