@@ -8,6 +8,12 @@ from .config import Config
 
 logger = logging.getLogger(__name__)
 
+# Episodes where GRC never published a transcript (confirmed 404).
+# Skipping these avoids needless requests on every scrape run.
+MISSING_EPISODES = frozenset(
+    {436, 487, 540, 592, 643, 695, 747, 798, 851, 903, 954, 1006, 1058, 1068, 1090}
+)
+
 
 class Scraper:
     """Scrapes Security Now transcripts from GRC."""
@@ -43,6 +49,10 @@ class Scraper:
         Config.ensure_dirs()
 
         for episode in range(start_episode, end_episode + 1):
+            if episode in MISSING_EPISODES:
+                logger.info(f"Episode {episode} has no transcript on GRC, skipping")
+                continue
+
             transcript_file = Config.TRANSCRIPTS_DIR / f"sn-{episode:04d}.txt"
             if transcript_file.exists():
                 logger.info(f"Episode {episode} already exists, skipping")
@@ -70,9 +80,9 @@ class Scraper:
             response.raise_for_status()
             import re
 
-            match = re.search(r"Episode\s*#(\d+)", response.text)
-            if match:
-                return int(match.group(1))
+            episodes = re.findall(r"sn-(\d{3,4})\.txt", response.text)
+            if episodes:
+                return max(int(e) for e in episodes)
         except requests.RequestException as e:
             logger.warning(f"Failed to determine latest episode: {e}")
         return 1075
